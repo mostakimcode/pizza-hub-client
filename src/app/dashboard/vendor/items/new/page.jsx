@@ -42,11 +42,12 @@ export default function AddMenuItemPage() {
 
   const submit = async (event) => {
     event.preventDefault(); setLoading(true); setError("");
+    const form = new FormData(event.currentTarget);
     if (!files.length) { setError("Upload at least one item image."); setLoading(false); return; }
     try {
       const images = [];
       for (const file of files) images.push(await uploadMenuImage(file));
-      await apiRequest("/vendor/menu-items", { method: "POST", body: JSON.stringify({ ...draft, price: Number(draft.price), images }) });
+      await apiRequest("/vendor/menu-items", { method: "POST", body: JSON.stringify({ itemName: form.get("itemName"), category: form.get("category"), description: form.get("description"), price: Number(form.get("price")), location: form.get("location"), images }) });
       sessionStorage.removeItem(draftKey);
       toast.success("Menu item submitted for admin review.");
       router.push("/dashboard/vendor/items");
