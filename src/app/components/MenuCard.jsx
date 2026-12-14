@@ -8,16 +8,17 @@ import { authClient } from "../lib/auth-client";
 import { apiRequest } from "../lib/api";
 import { money } from "../lib/format";
 
-export default function MenuCard({ item }) {
+export default function MenuCard({ item, isFavoritePage = false, onFavoriteRemoved }) {
   const { data: session } = authClient.useSession();
   const user = session?.user;
   const isCustomer = user?.role === "customer";
-  const [isFavorite, setIsFavorite] = useState(false);
+  const [isFavorite, setIsFavorite] = useState(isFavoritePage);
   const [savingFavorite, setSavingFavorite] = useState(false);
 
   useEffect(() => {
+    if (isFavoritePage) return;
     setIsFavorite(Array.isArray(user?.favorites) && user.favorites.includes(String(item._id)));
-  }, [user?.favorites, item._id]);
+  }, [isFavoritePage, user?.favorites, item._id]);
 
   const toggleFavorite = async () => {
     if (!user) {
@@ -34,7 +35,8 @@ export default function MenuCard({ item }) {
       const method = isFavorite ? "DELETE" : "POST";
       await apiRequest(`/favorites/${item._id}`, { method });
       setIsFavorite(!isFavorite);
-      isFavorite ? toast.error("Removed from favourites.") : toast.success("Saved to favourites.");
+      toast.success(isFavorite ? "Removed from favourites." : "Saved to favourites.");
+      if (isFavorite && isFavoritePage) onFavoriteRemoved?.(item._id);
     } catch (error) {
       toast.error(error.message);
     } finally {
