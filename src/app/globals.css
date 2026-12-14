@@ -28,6 +28,119 @@ button:disabled { cursor: not-allowed; opacity: .62; }
 .section-title { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; letter-spacing: -.035em; }
 .text-muted { color: var(--pizza-muted); }
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background-color: #181411;
+  --pizza-cream: #181411;
+  --pizza-ink: #f2e9e2;
+  --pizza-muted: #b8aaa1;
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--pizza-cream);
+  color: var(--pizza-ink);
+}
+
+html[data-theme="dark"] :is(
+  [class~="bg-white"],
+  [class~="bg-white/95"],
+  [class~="bg-[#fffaf4]"],
+  [class~="bg-[#fffaf4]/95"],
+  [class~="bg-[#fffaf6]"],
+  [class~="bg-[#fbf5ef]"]
+) {
+  background-color: #211b18 !important;
+}
+
+html[data-theme="dark"] :is(
+  [class~="bg-[#fff0e7]"],
+  [class~="bg-[#fff1e7]"],
+  [class~="bg-[#fff2e9]"],
+  [class~="bg-[#fff3ee]"],
+  [class~="bg-[#fff4eb]"],
+  [class~="bg-[#fff6e6]"],
+  [class~="bg-[#fff6ef]"],
+  [class~="bg-[#fff7f1]"],
+  [class~="bg-[#fff8f2]"],
+  [class~="bg-[#f7e5d8]"],
+  [class~="bg-[#f8efd9]"],
+  [class~="bg-[#f2dfd0]"],
+  [class~="bg-amber-50"]
+) {
+  background-color: #38271f !important;
+}
+
+html[data-theme="dark"] :is(
+  [class~="bg-[#e8dbd1]"],
+  [class~="bg-[#eaded5]"],
+  [class~="bg-[#edf5ed]"],
+  [class~="bg-[#eee2d8]"],
+  [class~="bg-[#f1e7de]"],
+  [class~="bg-[#f2e7de]"],
+  [class~="bg-[#f4eee8]"],
+  [class~="bg-[#f5e8df]"],
+  [class~="bg-[#f5ece5]"],
+  [class~="bg-emerald-50"],
+  [class~="bg-rose-50"],
+  [class~="bg-rose-100"],
+  [class~="bg-slate-100"]
+) {
+  background-color: #302925 !important;
+}
+
+html[data-theme="dark"] [class*="hover:bg-[#fff"]:hover {
+  background-color: #38271f !important;
+}
+
+html[data-theme="dark"] [class*="text-[#"] {
+  color: #e8ddd5 !important;
+}
+
+html[data-theme="dark"] :is(
+  [class*="text-[#8e2d1f]"],
+  [class*="text-[#a83b2a]"],
+  [class*="text-[#a8422e]"],
+  [class*="text-[#b53d29]"],
+  [class*="text-[#b84a32]"],
+  [class*="text-[#b9432d]"],
+  [class*="text-[#bc3e2c]"],
+  [class*="text-[#bd402c]"],
+  [class*="text-[#bd412c]"],
+  [class*="text-[#bf4a32]"],
+  [class*="text-[#c9442e]"]
+) {
+  color: #f08068 !important;
+}
+
+html[data-theme="dark"] :is(
+  [class*="text-[#4285f4]"],
+  [class*="text-[#598363]"],
+  [class*="text-[#89693c]"],
+  [class*="text-[#936223]"],
+  [class*="text-[#e99b67]"],
+  [class*="text-[#ed9a59]"],
+  [class*="text-[#efaa7f]"]
+) {
+  color: #f2bd82 !important;
+}
+
+html[data-theme="dark"] .text-muted { color: var(--pizza-muted) !important; }
+html[data-theme="dark"] .soft-card { border-color: #443831; background-color: #211b18; }
+html[data-theme="dark"] .pizza-input { border-color: #514239; background-color: #211b18; color: var(--pizza-ink); }
+html[data-theme="dark"] .pizza-input::placeholder { color: #a8988e; }
+html[data-theme="dark"] .pizza-btn-outline { border-color: #514239; background-color: #29221e; color: #eee3db; }
+html[data-theme="dark"] .pizza-btn-outline:hover { background-color: #38271f; }
+html[data-theme="dark"] :is([class~="border-[#d8a08b]"], [class~="border-[#e7cdbd]"], [class~="border-[#eaded5]"], [class~="border-[#eae0d7]"], [class~="border-[#eedfd3]"], [class~="border-[#eee1d7]"], [class~="border-[#eee2d8]"], [class~="border-[#efe4da]"], [class~="border-[#f0d6c9]"], [class~="border-[#f0e5dc]"], [class~="border-[#f0e7df]"], [class~="border-[#f2e9e2]"]) { border-color: #443831 !important; }
+
+html[data-theme="dark"] :is([class~="text-rose-600"], [class~="text-rose-700"], [class~="text-rose-800"]) { color: #fda4af !important; }
+html[data-theme="dark"] :is([class~="text-amber-600"], [class~="text-amber-700"]) { color: #fcd34d !important; }
+html[data-theme="dark"] :is([class~="text-emerald-600"], [class~="text-emerald-700"]) { color: #86efac !important; }
+html[data-theme="dark"] [class~="text-slate-600"] { color: #cbd5e1 !important; }
+
+.theme-dark-icon { display: none; }
+html[data-theme="dark"] .theme-light-icon { display: none; }
+html[data-theme="dark"] .theme-dark-icon { display: block; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

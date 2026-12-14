@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, Menu, Pizza, UserRound, X, LogOut, LayoutDashboard, Settings } from "lucide-react";
+import { ChevronDown, Menu, Moon, Pizza, Sun, UserRound, X, LogOut, LayoutDashboard, Settings } from "lucide-react";
 import { authClient } from "../lib/auth-client";
 import { dashboardPath } from "../lib/format";
 
@@ -27,7 +27,19 @@ export default function Navbar() {
     }
   }, [pathname]);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = localStorage.getItem("pizzahub-theme") === "dark" ? "dark" : "light";
+  }, []);
+
   const closeMobile = () => setMobileOpen(false);
+  const toggleTheme = () => {
+    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("pizzahub-theme", theme);
+  };
+
+  const themeIcons = <><Moon className="theme-light-icon" size={18} /><Sun className="theme-dark-icon" size={18} /></>;
+
   const logout = async () => {
     setLoggingOut(true);
     try {
@@ -56,6 +68,7 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
+          <button type="button" onClick={toggleTheme} aria-label="Toggle dark and light mode" title="Toggle dark and light mode" className="theme-toggle grid h-10 w-10 place-items-center rounded-xl border border-[#eaded5] bg-white hover:bg-[#fff6ef]">{themeIcons}</button>
           {isPending ? <div className="h-10 w-28 animate-pulse rounded-xl bg-[#f1e7de]" /> : user ? (
             <div className="relative">
               <button onClick={() => setProfileOpen(!profileOpen)} className="flex items-center gap-2 rounded-full border border-[#eaded5] bg-white py-1.5 pl-1.5 pr-3 hover:border-[#d8a08b]" aria-expanded={profileOpen}>
@@ -81,6 +94,7 @@ export default function Navbar() {
           ) : <><Link href="/login" className="px-3 py-2 text-sm font-bold text-[#6b5b52] hover:text-[#c9442e]">Sign in</Link><Link href="/signup" className="pizza-btn text-sm">Create account</Link></>}
         </div>
 
+        <button type="button" onClick={toggleTheme} aria-label="Toggle dark and light mode" title="Toggle dark and light mode" className="theme-toggle grid h-10 w-10 place-items-center rounded-xl border border-[#eaded5] bg-white md:hidden">{themeIcons}</button>
         <button className="grid h-10 w-10 place-items-center rounded-xl border border-[#eaded5] md:hidden" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X /> : <Menu />}</button>
       </nav>
       {mobileOpen && <div className="border-t border-[#efe4da] bg-[#fffaf4] px-5 py-4 md:hidden">
