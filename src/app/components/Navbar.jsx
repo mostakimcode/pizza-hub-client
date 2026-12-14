@@ -94,8 +94,10 @@ export default function Navbar() {
           ) : <><Link href="/login" className="px-3 py-2 text-sm font-bold text-[#6b5b52] hover:text-[#c9442e]">Sign in</Link><Link href="/signup" className="pizza-btn text-sm">Create account</Link></>}
         </div>
 
-        <button type="button" onClick={toggleTheme} aria-label="Toggle dark and light mode" title="Toggle dark and light mode" className="theme-toggle grid h-10 w-10 place-items-center rounded-xl border border-[#eaded5] bg-white md:hidden">{themeIcons}</button>
-        <button className="grid h-10 w-10 place-items-center rounded-xl border border-[#eaded5] md:hidden" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X /> : <Menu />}</button>
+        <div className="flex items-center gap-2 md:hidden">
+          <button type="button" onClick={toggleTheme} aria-label="Toggle dark and light mode" title="Toggle dark and light mode" className="theme-toggle grid h-10 w-10 place-items-center rounded-xl border border-[#eaded5] bg-white">{themeIcons}</button>
+          <button className="grid h-10 w-10 place-items-center rounded-xl border border-[#eaded5]" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X /> : <Menu />}</button>
+        </div>
       </nav>
       {mobileOpen && <div className="border-t border-[#efe4da] bg-[#fffaf4] px-5 py-4 md:hidden">
         <div className="flex flex-col gap-1">
