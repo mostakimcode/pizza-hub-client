@@ -14,7 +14,6 @@ The application is split into two independent projects:
 
 ## GitHub Repositories
 
-> Replace the placeholders below with the actual GitHub repository URLs before submitting the project. The repository URLs were not included in the supplied project files.
 
 - **Client repository:** `https://github.com/mostakimcode/pizza-hub-client`
 - **Server repository:** `https://github.com/mostakimcode/pizza-hub-server`
@@ -90,7 +89,6 @@ The application is split into two independent projects:
 - The Express API retrieves the session from Stripe, checks ownership and payment status, stores the transaction, and activates Premium.
 - Customer food orders do not use Stripe; their checkout is demonstration-only.
 
-> **Payment implementation note:** The supplied code verifies the Stripe Checkout Session after the customer returns to the success page. A Stripe webhook endpoint is not included in the supplied server code yet. Therefore, automatic fulfilment when a payer does not return to the success page, and real-time subscription/payment event synchronization, are not implemented in this version.
 
 ## Technology Stack
 
