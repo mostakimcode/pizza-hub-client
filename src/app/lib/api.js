@@ -3,17 +3,18 @@ import { getTokenFromClient } from "./getTokenFromClient";
 const SERVER_URL = (process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000").replace(/\/$/, "");
 
 export const apiRequest = async (path, options = {}) => {
-  const token = await getTokenFromClient();
-  const headers = new Headers(options.headers || {});
+  const { skipAuth = false, ...requestOptions } = options;
+  const token = skipAuth ? undefined : await getTokenFromClient();
+  const headers = new Headers(requestOptions.headers || {});
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
-  const isFormData = typeof FormData !== "undefined" && options.body instanceof FormData;
-  if (options.body && !isFormData && !headers.has("Content-Type")) {
+  const isFormData = typeof FormData !== "undefined" && requestOptions.body instanceof FormData;
+  if (requestOptions.body && !isFormData && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
 
   const response = await fetch(`${SERVER_URL}${path}`, {
-    ...options,
+    ...requestOptions,
     headers,
     cache: "no-store",
   });

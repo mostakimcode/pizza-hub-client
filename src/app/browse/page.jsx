@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { apiRequest } from "../lib/api";
@@ -18,10 +18,13 @@ function BrowseContent() {
   const [location, setLocation] = useState("");
   const [sort, setSort] = useState("newest");
   const [message, setMessage] = useState("");
+  const firstLoad = useRef(true);
 
   useEffect(() => { setCategory(searchParams.get("category") || "all"); }, [searchParams]);
   useEffect(() => {
+    const delay = firstLoad.current ? 0 : 250;
     const timer = setTimeout(async () => {
+      firstLoad.current = false;
       setLoading(true); setMessage("");
       try {
         const params = new URLSearchParams();
@@ -29,11 +32,11 @@ function BrowseContent() {
         if (category !== "all") params.set("category", category);
         if (location.trim()) params.set("location", location.trim());
         params.set("sort", sort); params.set("limit", "60");
-        const result = await apiRequest(`/menu-items?${params.toString()}`);
+        const result = await apiRequest(`/menu-items?${params.toString()}`, { skipAuth: true });
         setItems(result.items || []);
       } catch (error) { setMessage(error.message); setItems([]); }
       finally { setLoading(false); }
-    }, 250);
+    }, delay);
     return () => clearTimeout(timer);
   }, [query, category, location, sort]);
 
