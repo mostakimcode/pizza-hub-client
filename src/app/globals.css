@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --pizza-red: #c9442e;
+  --pizza-orange: #ec8d3e;
+  --pizza-cream: #fffaf4;
+  --pizza-ink: #2b211d;
+  --pizza-muted: #786d66;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--pizza-cream); color: var(--pizza-ink); }
+button, input, textarea, select { font: inherit; }
+button:disabled { cursor: not-allowed; opacity: .62; }
+::selection { background: #f7d3bd; color: #51291f; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+.container-site { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+.pizza-btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; border-radius: 12px; background: var(--pizza-red); color: white; padding: .82rem 1.2rem; font-weight: 700; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; box-shadow: 0 8px 20px #c9442e22; }
+.pizza-btn:hover { background: #ad3525; transform: translateY(-1px); }
+.pizza-btn:disabled { transform: none; }
+.pizza-btn-outline { border: 1px solid #e7d9cf; background: #fff; color: #4a3930; border-radius: 12px; padding: .78rem 1rem; font-weight: 650; transition: background .2s ease; }
+.pizza-btn-outline:hover { background: #fff2e9; }
+.pizza-input { width: 100%; border: 1px solid #eaded5; background: #fff; border-radius: 11px; padding: .78rem .9rem; outline: none; color: var(--pizza-ink); }
+.pizza-input:focus { border-color: #d96a4a; box-shadow: 0 0 0 3px #d96a4a1c; }
+.soft-card { border: 1px solid #eee2d8; background: white; border-radius: 18px; box-shadow: 0 12px 35px #59311a08; }
+.section-kicker { color: var(--pizza-red); font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .16em; }
+.section-title { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; letter-spacing: -.035em; }
+.text-muted { color: var(--pizza-muted); }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

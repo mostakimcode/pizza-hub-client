@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# YouthCollab
 
-## Getting Started
+### Connecting Youth. Creating Change.
 
-First, run the development server:
+YouthCollab is a community-driven social development platform where people can discover, organize, and participate in meaningful community service events. From cleaning campaigns and tree plantations to donation drives, YouthCollab makes it easier for young people to come together and make a positive impact.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+🌐 **Live Website:** https://youth-collab-client.vercel.app
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## ✨ Key Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Event Discovery:** Explore upcoming community service events and find opportunities to contribute to society.
+- **Create Events:** Authenticated users can organize their own social development events with descriptions, locations, dates, and images.
+- **Join Events:** Discover interesting events and join them with a single click.
+- **Event Management:** Manage, update, and delete events created by you.
+- **Personal Dashboard:** Track all the events you have joined in one place.
+- **Secure Authentication:** Register and log in using email/password or Google authentication.
+- **Profile Management:** Update your personal information and profile picture.
+- **Responsive Design:** Enjoy a smooth experience across desktop, tablet, and mobile devices.
+- **Dark & Light Mode:** Switch between themes according to your preference.
 
-## Learn More
+## 🛠️ Technologies Used
 
-To learn more about Next.js, take a look at the following resources:
+- Next.js (App Router)
+- JavaScript
+- Tailwind CSS
+- Better Auth
+- MongoDB
+- Lucide React
+- React Icons
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🎯 Project Purpose
 
-## Deploy on Vercel
+YouthCollab aims to encourage youth participation in social development activities by providing a simple platform to connect volunteers, organize events, and create positive changes in local communities.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**YouthCollab — Small Actions, Meaningful Impact.** 🌱

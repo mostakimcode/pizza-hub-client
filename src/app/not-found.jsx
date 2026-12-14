@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <div className="container-site flex min-h-[60vh] flex-col items-center justify-center text-center"><p className="section-kicker">404 · Wrong turn</p><h1 className="section-title mt-3">This page isn’t on the menu.</h1><p className="mt-4 max-w-md text-sm leading-7 text-muted">The address may be incorrect, or the page may have moved.</p><Link href="/" className="pizza-btn mt-7">Back to PizzaHub</Link></div>; }
