@@ -34,7 +34,7 @@ export default function MenuCard({ item }) {
       const method = isFavorite ? "DELETE" : "POST";
       await apiRequest(`/favorites/${item._id}`, { method });
       setIsFavorite(!isFavorite);
-      toast.success(isFavorite ? "Removed from favourites." : "Saved to favourites.");
+      isFavorite ? toast.error("Removed from favourites.") : toast.success("Saved to favourites.");
     } catch (error) {
       toast.error(error.message);
     } finally {
