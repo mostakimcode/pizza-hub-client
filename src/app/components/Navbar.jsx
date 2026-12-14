@@ -17,6 +17,9 @@ export default function Navbar() {
   const user = session?.user;
   const role = user?.role || "customer";
   const dashboard = dashboardPath(role);
+  const premium = role === "vendor" &&
+    user?.subscriptionPlan === "premium" &&
+    !user?.subscriptionExpiresAt;
 
   useEffect(() => {
     if (pathname !== "/dashboard/vendor/items/new") {
@@ -65,7 +68,10 @@ export default function Navbar() {
               {profileOpen && <div className="absolute right-0 top-12 w-60 overflow-hidden rounded-2xl border border-[#eee1d7] bg-white p-2 shadow-xl">
                 <div className="border-b border-[#f2e9e2] px-3 py-2.5">
                   <p className="truncate text-sm font-bold">{user.name}</p><p className="truncate text-xs text-muted">{user.email}</p>
-                  <span className="mt-2 inline-flex rounded-full bg-[#fff0e7] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#b53d29]">{role}</span>
+                  <div className="mt-2 flex items-center gap-2">
+                    <span className="inline-flex rounded-full bg-[#fff0e7] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#b53d29]">{role}</span>
+                    {premium && <span className="inline-flex rounded-full bg-[#fff6e6] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#936223]">Premium</span>}
+                  </div>
                 </div>
                 <Link onClick={() => setProfileOpen(false)} href={dashboard} className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm hover:bg-[#fff6ef]"><LayoutDashboard size={16} /> Dashboard</Link>
                 <Link onClick={() => setProfileOpen(false)} href="/profile" className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm hover:bg-[#fff6ef]"><Settings size={16} /> Profile settings</Link>
