@@ -6,6 +6,11 @@ import ToastProvider from "./components/ToastProvider";
 export const metadata = {
   title: "PizzaHub | A better way to find your next pizza",
   description: "Discover neighborhood pizza kitchens, order your favourites, and follow every order with PizzaHub.",
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
+  },
 };
 
 export default function RootLayout({ children }) {
