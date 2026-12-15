@@ -202,7 +202,7 @@ PizzaHub/
 │   │   │   └── lib/
 │   │   └── components/
 │   ├── package.json
-│   └── .env                  # Local only; do not commit
+│   └── .env                  
 │
 └── server/
     ├── index.js
