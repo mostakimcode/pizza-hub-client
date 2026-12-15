@@ -207,7 +207,7 @@ PizzaHub/
 └── server/
     ├── index.js
     ├── package.json
-    └── .env                  # Local only; do not commit
+    └── .env                  
 ```
 
 ## Requirements
