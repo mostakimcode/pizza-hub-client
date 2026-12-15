@@ -348,21 +348,6 @@ GET /menu-items?search=chicken&category=Meat%20Lovers&location=Dhaka&sort=price_
 5. Express loads the current user from MongoDB and uses the stored role and blocked status; it does not trust a role sent by the browser.
 6. Role middleware restricts vendor and admin operations. Resource ownership is checked for protected updates and deletes.
 
-## Deployment
-
-The client and server are deployed as separate Vercel projects.
-
-- **Client Vercel project:** deploy the Next.js repository with the Next.js framework preset.
-- **Server Vercel project:** deploy the Express repository with the server entry point exported from `index.js`.
-- Set the client `NEXT_PUBLIC_SERVER_URL` to the deployed server URL.
-- Set the server `CLIENT_URL` to the deployed client URL. This must match the frontend origin used by Better Auth and CORS.
-- Set the client `BETTER_AUTH_URL` and `NEXT_PUBLIC_APP_URL` to the deployed client URL.
-- Add all required environment variables to the correct Vercel project and redeploy after changing them.
-- Add the production client URL and `/api/auth/callback/google` redirect URI to the Google OAuth web client configuration.
-- Configure MongoDB Atlas network access so the deployed client/server functions can reach the database.
-
-Live URLs are listed at the top of this README.
-
 ## Current Implementation Notes
 
 - Customer checkout is a local/demo-style order flow; no customer card data is collected and no customer payment is processed.
