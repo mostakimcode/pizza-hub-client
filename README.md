@@ -235,13 +235,12 @@ Open a terminal in the server directory:
 
 ```bash
 cd server
-npm install
 ```
 
 Start the Express server:
 
 ```bash
-npm run dev
+nodemon index.js
 ```
 
 The server runs locally at `http://localhost:8000`.
